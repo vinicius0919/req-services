@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solicitação de Serviços</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h2>Sistema de Serviços</h2>
+      <nav>
+        <button onclick="show('solicitante')">Solicitar</button>
+        <button onclick="show('aprovador')">Aprovar</button>
+        <button onclick="show('consulta')">Consultar</button>
+      </nav>
+    </header>
+
+    <div class="container">
+      <div id="solicitante" class="card">
+        <h3>Novo Pedido</h3>
+
+        <div class="grid header">
+          <div>Serviço</div>
+          <div>Fornecedor</div>
+          <div>Qtd</div>
+          <div>Valor Unit.</div>
+          <div>Total</div>
+          <div>Justificativa</div>
+        </div>
+
+        <div id="itens"></div>
+        <div class="actions">
+          <button class="secondary" onclick="addItem()">
+            + Adicionar Serviço
+          </button>
+          <div id="totalGeral" class="total-geral">Total: R$ 0.00</div>
+          <button class="primary" onclick="salvarPedido()">
+            Enviar Pedido
+          </button>
+        </div>
+
+        <textarea id="justGeral" placeholder="Justificativa geral"></textarea>
+      </div>
+
+      <div id="aprovador" class="card hidden">
+        <h3>Aprovações</h3>
+        <div id="listaAprovador"></div>
+      </div>
+
+      <div id="consulta" class="card hidden">
+        <h3>Meus Pedidos</h3>
+        <div class="filtros">
+          <input type="text" id="filtroId" placeholder="Buscar por ID" />
+
+          <select id="filtroStatus">
+            <option value="">Todos Status</option>
+            <option value="PENDENTE">Pendente</option>
+            <option value="APROVADO">Aprovado</option>
+            <option value="REPROVADO">Reprovado</option>
+            <option value="RETORNADO">Retornado</option>
+          </select>
+
+          <input type="date" id="filtroDataInicio" />
+          <input type="date" id="filtroDataFim" />
+
+          <button class="primary" onclick="aplicarFiltros()">Filtrar</button>
+          <button class="secondary" onclick="limparFiltros()">Limpar</button>
+        </div>
+
+        <div id="listaConsulta"></div>
+      </div>
+    </div>
+
+    <script src="script.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  </body>
+</html>

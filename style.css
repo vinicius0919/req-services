@@ -1,0 +1,448 @@
+/* RESET */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: #f5f7fb;
+  color: #2c3e50;
+}
+
+/* HEADER */
+header {
+  background: #2c3e50;
+  color: #fff;
+  padding: 16px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+/* NAV */
+nav {
+  display: flex;
+  gap: 10px;
+}
+
+nav button {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+nav button:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+/* CONTAINER */
+.container {
+  padding: 30px;
+}
+
+/* CARD */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+}
+
+/* GRID HEADER */
+.grid.header {
+  display: grid;
+  grid-template-columns:
+    minmax(140px, 1.2fr)
+    minmax(140px, 1.2fr)
+    80px
+    110px
+    110px
+    minmax(200px, 1.5fr);
+  gap: 10px;
+  background: #eef2f7;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  background: #f1f5f9;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.filtros input,
+.filtros select {
+  min-width: 150px;
+  flex: 1;
+}
+
+.form-item {
+  position: relative;
+  display: grid;
+  grid-template-columns:
+    minmax(140px, 1.2fr)
+    minmax(140px, 1.2fr)
+    80px
+    110px
+    110px
+    minmax(200px, 1.5fr);
+
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e6ebf1;
+}
+
+/* LISTA DE ITENS */
+#itens {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ITEM */
+.item {
+  position: relative;
+  padding: 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e6ebf1;
+  transition: 0.2s;
+}
+
+.item:hover {
+  border-color: #3498db;
+  transform: translateY(-1px);
+}
+
+/* ITEM CONFIRMADO */
+.item.confirmado {
+  background: #f0fff5;
+  border-color: #2ecc71;
+}
+
+/* INPUTS */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #dce2ea;
+  background: #fafbfc;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #3498db;
+  background: #fff;
+  outline: none;
+}
+
+/* PLACEHOLDER */
+input::placeholder,
+textarea::placeholder {
+  color: #999;
+  font-size: 13px;
+}
+
+/* TEXTAREA */
+textarea {
+  resize: vertical;
+  min-height: 40px;
+  max-height: 90px;
+}
+
+/* TOTAL */
+.total {
+  background: #eafaf1;
+  color: #27ae60;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* BOTÃO CONFIRMAR */
+.confirmar {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+
+  background: #2ecc71;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.confirmar:hover {
+  background: #27ae60;
+}
+
+/* BOTÕES GERAIS */
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* BOTÃO PRINCIPAL */
+button.primary {
+  background: #3498db;
+  color: #fff;
+}
+
+button.primary:hover {
+  background: #2980b9;
+}
+
+/* BOTÃO SECUNDÁRIO */
+button.secondary {
+  background: #ecf0f1;
+  color: #555;
+}
+
+button.secondary:hover {
+  background: #dfe6e9;
+}
+
+/* TOTAL GERAL */
+.total-geral {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* AÇÕES */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+/* JUSTIFICATIVA GERAL */
+#justGeral {
+  margin-top: 15px;
+  min-height: 70px;
+}
+
+/* APROVAÇÃO CARD */
+.aprov-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+  border-left: 5px solid #f39c12;
+}
+
+.aprov-card.pendente {
+  border-left: 5px solid #f39c12;
+}
+
+.aprov-card.aprovado {
+  border-left: 5px solid #2ecc71;
+}
+
+.aprov-card.reprovado {
+  border-left: 5px solid #e74c3c;
+}
+
+.aprov-card.retornado {
+  border-left: 5px solid #f1c40f;
+}
+
+/* HEADER APROVAÇÃO */
+.aprov-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.status.pendente {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status.aprovado {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status.reprovado {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.status.retornado {
+  background: #ffeaa7;
+  color: #6c5ce7;
+}
+
+/* ITENS APROVAÇÃO */
+.aprov-itens {
+  margin: 10px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+.linha-item {
+  grid-template-columns: 1fr 60px 100px 100px;
+  align-items: center;
+}
+
+.linha-item span {
+  white-space: nowrap;
+}
+.linha-item .total {
+  font-weight: bold;
+}
+
+/* JUSTIFICATIVA */
+.aprov-just {
+  font-size: 14px;
+}
+
+.aprov-just p {
+  margin: 5px 0 0;
+  color: #555;
+}
+
+/* AÇÕES APROVAÇÃO */
+.aprov-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 1rem 0;
+}
+
+.aprov-total{
+  font-size: 20px;
+  font-weight: bold;
+  padding: 1rem 0;
+}
+
+.aprov-actions > div {
+  display: flex;
+  gap: 10px;
+}
+
+.retorno-box {
+  background: #fff3cd;
+  border-left: 4px solid #f1c40f;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+/* BOTÕES AÇÃO */
+.btn-aprovar {
+  background: #2ecc71;
+  color: white;
+}
+
+.btn-aprovar:hover {
+  background: #27ae60;
+}
+
+.btn-reprovar {
+  background: #e74c3c;
+  color: white;
+}
+
+.btn-reprovar:hover {
+  background: #c0392b;
+}
+
+.btn-retornar {
+  background: #f1c40f;
+  color: #333;
+}
+
+.btn-retornar:hover {
+  background: #d4ac0d;
+}
+
+/* CONSULTA STATUS */
+.status-aprovado { border-left: 5px solid #2ecc71; }
+.status-reprovado { border-left: 5px solid #e74c3c; }
+.status-retornado { border-left: 5px solid #f1c40f; }
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+
+  .grid.header {
+    display: none;
+  }
+  header{
+    flex-direction: column;
+    gap: 10px;
+    padding: .8rem 1rem;
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .confirmar {
+    position: relative;
+    width: 100%;
+    margin-top: 5px;
+  }
+  div.form-item{
+    display: flex;
+    flex-direction: column;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .aprov-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* UTIL */
+.hidden {
+  display: none;
+}
